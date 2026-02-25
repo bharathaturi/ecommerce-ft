@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply text-slate-800 antialiased;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f4f6;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='0.5' stroke-opacity='0.15' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1'%3E%3C/circle%3E%3Ccircle cx='20' cy='21' r='1'%3E%3C/circle%3E%3Cpath d='M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6'%3E%3C/path%3E%3C/svg%3E"),
+      linear-gradient(135deg, #eef2ff 0%, #f3e8ff 100%);
+    background-size: 80px 80px, 100% 100%;
+    background-attachment: fixed;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white transition-colors duration-200;
+  }
+
+  .btn-primary:hover {
+    @apply bg-indigo-700;
+  }
+
+  .btn-primary:focus-visible {
+    @apply outline-none ring-2 ring-indigo-500 ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg bg-slate-200 px-4 py-2 font-medium text-slate-800 transition-colors duration-200;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-slate-300;
+  }
+
+  .btn-secondary:focus-visible {
+    @apply outline-none ring-2 ring-slate-400 ring-offset-2;
+  }
+
+  .card {
+    @apply rounded-xl bg-white shadow-sm transition-shadow duration-200;
+  }
+
+  .card:hover {
+    @apply shadow-md;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-slate-800 transition focus:outline-none focus:ring-2 focus:ring-indigo-500;
+  }
+}
+
+@layer components {
+  .auth-product-marquee {
+    @apply my-6 overflow-hidden rounded-xl border border-white/20 bg-black/20 p-3;
+    mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
+  }
+
+  .auth-product-track {
+    display: flex;
+    width: max-content;
+    gap: 0.75rem;
+    animation: auth-marquee 24s linear infinite;
+  }
+
+  .auth-product-card {
+    min-width: 11rem;
+    @apply rounded-lg border border-white/20 bg-white/15 px-3 py-2 backdrop-blur-sm;
+    animation: auth-product-float 4s ease-in-out infinite;
+  }
+
+  .auth-product-name {
+    @apply text-sm font-semibold text-white;
+  }
+
+  .auth-product-price {
+    @apply mt-1 text-xs text-amber-100;
+  }
+}
+
+@keyframes auth-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 0.375rem));
+  }
+}
+
+@keyframes auth-product-float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}

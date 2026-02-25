@@ -1,0 +1,4 @@
+I have updated the application background to a stylish "e-cart" motive:
+1. Added a global SVG pattern of shopping carts to the body background in `index.css`.
+2. Removed page-specific background colors (bg-gray-50, etc.) from all major pages to let the stylish background show through.
+Refresh the application to see the new look!
